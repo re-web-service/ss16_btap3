@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.0'
+    id 'io.spring.dependency-management' version '1.1.4'
+}
+
+group = 'com.re'
+version = '0.0.1-SNAPSHOT'
+description = 'hrm'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Sửa thành starter-web chuẩn (thay cho starter-webmvc lỗi)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // Thư viện Spring Security giải quyết lỗi đỏ UserDetails
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // H2 Database lưu trữ dữ liệu thực hành
+    runtimeOnly 'com.h2database:h2'
+
+    // Cấu hình Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
